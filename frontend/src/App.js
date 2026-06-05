@@ -1,56 +1,62 @@
-import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/context/AuthContext";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Research from "@/pages/Research";
+import Publications from "@/pages/Publications";
+import CV from "@/pages/CV";
+import Lab from "@/pages/Lab";
+import { Journal, JournalPost } from "@/pages/Journal";
+import Contact from "@/pages/Contact";
+import Login from "@/pages/admin/Login";
+import AdminDashboard from "@/pages/admin/Dashboard";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [pathname]);
+  return null;
+}
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function Shell() {
+  const { pathname } = useLocation();
+  const hideChrome = pathname.startsWith("/admin");
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
+    <div className="min-h-screen flex flex-col bg-[#F9F8F6] text-[#0F172A]">
+      {!hideChrome && <Nav />}
+      <main className="flex-1">
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/research" element={<Research />} />
+          <Route path="/publications" element={<Publications />} />
+          <Route path="/cv" element={<CV />} />
+          <Route path="/lab" element={<Lab />} />
+          <Route path="/journal" element={<Journal />} />
+          <Route path="/journal/:slug" element={<JournalPost />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
-      </BrowserRouter>
+      </main>
+      {!hideChrome && <Footer />}
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Shell />
+        <Toaster position="bottom-right" />
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}

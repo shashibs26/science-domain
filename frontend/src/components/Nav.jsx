@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import api from "@/lib/api";
 
 const links = [
   { to: "/", label: "Index" },
@@ -14,8 +15,15 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
   const loc = useLocation();
   useEffect(() => { setOpen(false); }, [loc.pathname]);
+  useEffect(() => {
+    api.get("/profile").then(({ data }) => {
+      const last = (data?.name || "").split(" ").slice(-1).join(" ");
+      setName(last || data?.name || "");
+    }).catch(() => {});
+  }, []);
 
   return (
     <header
@@ -28,7 +36,7 @@ export default function Nav() {
             01 /
           </span>
           <span className="font-serif text-xl tracking-tight text-[#0F172A]">
-            Aria&nbsp;Chen
+            {name || "Portfolio"}
           </span>
         </Link>
         <nav className="hidden lg:flex items-center gap-8">

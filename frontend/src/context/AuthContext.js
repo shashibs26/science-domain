@@ -8,10 +8,15 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     (async () => {
+      if (!localStorage.getItem("token")) {
+        setUser(null);
+        return;
+      }
       try {
         const { data } = await api.get("/auth/me");
         setUser(data);
       } catch {
+        localStorage.removeItem("token");
         setUser(null);
       }
     })();

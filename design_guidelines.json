@@ -1,0 +1,82 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast) + 5 (Luxury/Editorial)",
+  "core_concept": "The 'Modern Science Museum'. Mixing academic rigor (Swiss typography, grid systems) with editorial elegance (serifs, asymmetric spacing). Distinctive, un-chaotic, celebrating interdisciplinary breadth.",
+  "typography": {
+    "headings": {
+      "font": "Cormorant Garamond",
+      "classes": "font-serif tracking-tighter text-slate-900"
+    },
+    "body": {
+      "font": "IBM Plex Sans",
+      "classes": "font-sans text-slate-700 leading-relaxed"
+    },
+    "mono": {
+      "font": "JetBrains Mono",
+      "classes": "font-mono text-slate-500 uppercase tracking-[0.2em] text-xs"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-7xl tracking-tighter",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "body": "text-base lg:text-lg",
+      "labels": "text-xs font-mono uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#F9F8F6",
+      "secondary": "#EAE8E3",
+      "dark_accent": "#0F172A"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "accent_burgundy": "#7F1D1D",
+      "accent_copper": "#B45309"
+    },
+    "border": {
+      "subtle": "#D4D4D8",
+      "high_contrast": "#0F172A"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous Spacing Philosophy (p-8 to p-24) to frame content like art.",
+    "hero": "Asymmetric bento grid. Large typography on the left, offset portrait or abstract bioelectronics image on the right.",
+    "research_projects": "Bento 'Tetris' Grid (Mode A). Mix of tall (row-span-2) and wide cards. No standard equal-square grids.",
+    "publications": "Technical 'Grid Borders' look. border-collapse, border-b border-border/40. Left-aligned table/list hybrid.",
+    "lab_info": "Control Room Grid (Mode B). Dense, highly structured specs for equipment and personnel.",
+    "containers": "Always use internal padding (p-6 or p-8) if a container has a border."
+  },
+  "surfaces_and_components": {
+    "cards": "Flat solid backgrounds (bg-[#EAE8E3]). No shadows. 1px solid border (#D4D4D8).",
+    "navigation": "Crystal Glass sticky header. backdrop-blur-xl bg-[#F9F8F6]/80 border-b border-[#D4D4D8]/50.",
+    "buttons": "Sharp edges (rounded-none). bg-[#0F172A] text-[#F9F8F6]. Hover state: bg-[#7F1D1D] text-white. 1px inner stroke.",
+    "badges": "For topic tags (bioelectronics, etc.): font-mono text-xs border border-[#0F172A] px-2 py-1 rounded-none text-[#0F172A]."
+  },
+  "motion": {
+    "interactions": "Slight lift (-translate-y-1) and subtle shadow-lg on card hover. transition-all 0.3s ease.",
+    "scroll": "Staggered fade-up for lists."
+  },
+  "media_urls": {
+    "hero_abstract": "https://images.pexels.com/photos/8442030/pexels-photo-8442030.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "about_portrait": "https://images.unsplash.com/photo-1618053448492-2b629c2c912c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBsYWJvcmF0b3J5JTIwc2NpZW50aXN0fGVufDB8fHx8MTc4MDY3MTMwM3ww&ixlib=rb-4.1.0&q=85",
+    "research_card_1": "https://images.pexels.com/photos/9574397/pexels-photo-9574397.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "research_card_2": "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBsYWJvcmF0b3J5JTIwc2NpZW50aXN0fGVufDB8fHx8MTc4MDY3MTMwM3ww&ixlib=rb-4.1.0&q=85",
+    "lab_environment": "https://images.unsplash.com/photo-1579154204601-01588f351e67?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBsYWJvcmF0b3J5JTIwc2NpZW50aXN0fGVufDB8fHx8MTc4MDY3MTMwM3ww&ixlib=rb-4.1.0&q=85"
+  },
+  "accessibility": {
+    "data_testid": "MANDATORY. Use kebab-case role-based names (e.g., data-testid='hero-cta-button', data-testid='pub-filter-dropdown').",
+    "contrast": "Ensure minimum 4.5:1 ratio for normal text. Use text shadow over images if necessary."
+  },
+  "instructions_to_main_agent": [
+    "CREATE FILES IN .js (.jsx) FORMAT. Do NOT use .tsx.",
+    "DO NOT USE INTER, ROBOTO, OPEN SANS for headings. Import 'Cormorant Garamond' and 'IBM Plex Sans' from Google Fonts in index.css.",
+    "Implement the UI with standard Tailwind CSS and HTML for layout. Use Shadcn only for interactive logic (Dialogs, Selects for filters).",
+    "Build a robust Publications filterable list (by year, topic) without a generic card design. Make it look like a high-end academic journal index.",
+    "Ensure 'data-testid' is added to ALL interactive elements.",
+    "The Contact section has NO working form submission, just a display of email/social links in an elegant format.",
+    "The admin entry point should be a subtle, tiny text link in the footer.",
+    "Install and use 'lucide-react' for all icons."
+  ]
+}
